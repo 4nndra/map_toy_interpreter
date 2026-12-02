@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -20,7 +22,7 @@ public class WhileStmt implements IStmt {
 
     // Pushes the body and loop again only when the condition evaluates to true.
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue condition = cond.eval(state.getSymTable(), state.getHeap());
         if (!(condition instanceof BoolValue boolValue)) {
             throw new StatementException("While condition must be Boolean");
@@ -30,7 +32,7 @@ public class WhileStmt implements IStmt {
             state.getExeStack().push(this);
             state.getExeStack().push(body);
         }
-        return state;
+        return Optional.empty();
     }
 
     @Override

@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -20,7 +22,7 @@ public class NewStmt implements IStmt {
 
     // Validates the reference and value types before allocating the heap location.
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         if (!state.getSymTable().isDefined(varName)) {
             throw new StatementException("new: " + varName + " is not declared");
         }
@@ -43,7 +45,7 @@ public class NewStmt implements IStmt {
                 varName,
                 new RefValue(address, reference.getLocationType())
         );
-        return state;
+        return Optional.empty();
     }
 
     @Override

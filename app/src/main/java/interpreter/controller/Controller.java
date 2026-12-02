@@ -6,6 +6,8 @@ import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
+import java.util.Optional;
+
 public class Controller {
     private final IRepository repository;
 
@@ -14,7 +16,7 @@ public class Controller {
     }
 
     // Pops and executes exactly one statement from the execution stack.
-    public PrgState oneStep(PrgState state) throws MyException {
+    public Optional<PrgState> oneStep(PrgState state) throws MyException {
         if (state == null || state.getExeStack().isEmpty()) {
             throw new StatementException("Program execution stack is empty");
         }

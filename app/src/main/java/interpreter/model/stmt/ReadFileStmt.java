@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -23,7 +25,7 @@ public class ReadFileStmt implements IStmt {
 
     @Override
     // Executes this statement and returns the updated program state.
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         if (!state.getSymTable().isDefined(varName)) {
             throw new StatementException(
                     "Variable '" + varName + "' is not declared"
@@ -65,7 +67,7 @@ public class ReadFileStmt implements IStmt {
             );
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

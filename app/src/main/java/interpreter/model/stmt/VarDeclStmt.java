@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -15,7 +17,7 @@ public class VarDeclStmt implements IStmt {
     }
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         if (state.getSymTable().isDefined(name)) {
             throw new StatementException(
                     "Variable '" + name + "' is already declared"
@@ -23,7 +25,7 @@ public class VarDeclStmt implements IStmt {
         }
 
         state.getSymTable().put(name, type.defaultValue());
-        return state;
+        return Optional.empty();
     }
 
     @Override

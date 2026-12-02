@@ -17,7 +17,7 @@ class NopStmtTest {
         state.getExeStack().pop();
         NopStmt stmt = new NopStmt();
 
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertTrue(stmt.execute(state).isEmpty());
         assertTrue(state.getExeStack().isEmpty());
     }
 }

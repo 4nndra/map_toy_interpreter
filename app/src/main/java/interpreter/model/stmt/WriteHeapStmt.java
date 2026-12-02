@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -20,16 +22,19 @@ public class WriteHeapStmt implements IStmt {
 
     // Checks the reference, address and value type before updating the heap.
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
+        // The target variable must exist before its value can be used.
         if (!state.getSymTable().isDefined(varName)) {
             throw new StatementException("wH: " + varName + " is not declared");
         }
 
         IValue currentValue = state.getSymTable().lookup(varName);
+        // Only a reference value provides a heap address and expected location type.
         if (!(currentValue instanceof RefValue reference)) {
             throw new StatementException("wH: " + varName + " is not a reference");
         }
 
+        // Reject null or stale references that do not identify an allocated location.
         if (!state.getHeap().isDefined(reference.getAddress())) {
             throw new StatementException(
                     "wH: address " + reference.getAddress() + " is not in the heap"
@@ -37,6 +42,7 @@ public class WriteHeapStmt implements IStmt {
         }
 
         IValue value = exp.eval(state.getSymTable(), state.getHeap());
+        // A heap location may only be updated with a value of its declared location type.
         if (!value.getType().equals(reference.getLocationType())) {
             throw new StatementException(
                     "wH: " + exp + " has type " + value.getType()
@@ -45,7 +51,7 @@ public class WriteHeapStmt implements IStmt {
         }
 
         state.getHeap().update(reference.getAddress(), value);
-        return state;
+        return Optional.empty();
     }
 
     @Override

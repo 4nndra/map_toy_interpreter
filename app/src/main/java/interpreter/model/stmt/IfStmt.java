@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -19,7 +21,7 @@ public class IfStmt implements IStmt {
     }
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue value = condition.eval(state.getSymTable(), state.getHeap());
 
         if (!(value instanceof BoolValue boolValue)) {
@@ -34,7 +36,7 @@ public class IfStmt implements IStmt {
             state.getExeStack().push(elseStmt);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

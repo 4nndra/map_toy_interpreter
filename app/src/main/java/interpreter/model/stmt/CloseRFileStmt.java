@@ -1,5 +1,7 @@
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -20,7 +22,7 @@ public class CloseRFileStmt implements IStmt {
 
     @Override
     // Executes this statement and returns the updated program state.
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue value = exp.eval(state.getSymTable(), state.getHeap());
 
         if (!(value instanceof StringValue)) {
@@ -48,7 +50,7 @@ public class CloseRFileStmt implements IStmt {
             );
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
