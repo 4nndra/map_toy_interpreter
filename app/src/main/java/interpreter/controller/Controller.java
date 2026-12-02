@@ -3,7 +3,6 @@ package interpreter.controller;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
 import java.util.Optional;
@@ -17,12 +16,10 @@ public class Controller {
 
     // Pops and executes exactly one statement from the execution stack.
     public Optional<PrgState> oneStep(PrgState state) throws MyException {
-        if (state == null || state.getExeStack().isEmpty()) {
+        if (state == null) {
             throw new StatementException("Program execution stack is empty");
         }
-
-        IStmt currentStatement = state.getExeStack().pop();
-        return currentStatement.execute(state);
+        return state.oneStep();
     }
 
     // Logs the complete execution: the initial state and every state after one step.
