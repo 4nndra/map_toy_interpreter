@@ -109,7 +109,7 @@ class GarbageCollectorTest {
 
     // Test: verifies safe collection preserves Ex9's nested reference result.
     @Test
-    void controllerKeepsIndirectlyReachableValueDuringExecution() throws MyException {
+    void controllerKeepsIndirectlyReachableValueDuringExecution() throws Exception {
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new RefType(new IntType())),
                 new CompStmt(

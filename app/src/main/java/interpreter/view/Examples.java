@@ -257,6 +257,39 @@ public class Examples {
         return createState(program);
     }
 
+    public static PrgState example11() {
+        IStmt child = new CompStmt(
+                new WriteHeapStmt("a", new ValueExp(new IntValue(30))),
+                new CompStmt(
+                        new AssignStmt("v", new ValueExp(new IntValue(32))),
+                        new CompStmt(
+                                new PrintStmt(new VarExp("v")),
+                                new PrintStmt(new ReadHeapExp(new VarExp("a")))
+                        )
+                )
+        );
+        IStmt program = new CompStmt(
+                new VarDeclStmt("v", new IntType()),
+                new CompStmt(
+                        new VarDeclStmt("a", new RefType(new IntType())),
+                        new CompStmt(
+                                new AssignStmt("v", new ValueExp(new IntValue(10))),
+                                new CompStmt(
+                                        new NewStmt("a", new ValueExp(new IntValue(22))),
+                                        new CompStmt(
+                                                new ForkStmt(child),
+                                                new CompStmt(
+                                                        new PrintStmt(new VarExp("v")),
+                                                        new PrintStmt(new ReadHeapExp(new VarExp("a")))
+                                                )
+                                        )
+                                )
+                        )
+                )
+        );
+        return createState(program);
+    }
+
     private static PrgState createState(IStmt program) {
         return PrgState.of(program);
     }

@@ -29,7 +29,10 @@ public class RunExampleCommand extends Command {
 
         try {
             controller.allStep();
-        } catch (MyException e) {
+        } catch (MyException | InterruptedException e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
             System.out.println("Error: " + e.getMessage());
         }
     }
