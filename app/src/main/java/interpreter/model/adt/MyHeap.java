@@ -13,7 +13,7 @@ public class MyHeap implements IHeap {
 
     // Stores a value at the next unused address.
     @Override
-    public int allocate(IValue value) {
+    public synchronized int allocate(IValue value) {
         int address = nextFree++;
         heap.put(address, value);
         return address;
@@ -21,7 +21,7 @@ public class MyHeap implements IHeap {
 
     // Returns the value at an address or reports an invalid address.
     @Override
-    public IValue get(int address) throws ADTException {
+    public synchronized IValue get(int address) throws ADTException {
         if (!heap.containsKey(address)) {
             throw new ADTException("address is not in the heap: " + address);
         }
@@ -30,7 +30,7 @@ public class MyHeap implements IHeap {
 
     // Updates an existing heap location.
     @Override
-    public void update(int address, IValue value) throws ADTException {
+    public synchronized void update(int address, IValue value) throws ADTException {
         if (!heap.containsKey(address)) {
             throw new ADTException("address is not in the heap: " + address);
         }
@@ -39,25 +39,25 @@ public class MyHeap implements IHeap {
 
     // Checks whether an address is currently allocated.
     @Override
-    public boolean isDefined(int address) {
+    public synchronized boolean isDefined(int address) {
         return heap.containsKey(address);
     }
 
     // Returns a read-only copy of the heap contents.
     @Override
-    public Map<Integer, IValue> getContent() {
+    public synchronized Map<Integer, IValue> getContent() {
         return Map.copyOf(heap);
     }
 
     // Replaces heap entries without reusing previously allocated addresses.
     @Override
-    public void setContent(Map<Integer, IValue> content) {
+    public synchronized void setContent(Map<Integer, IValue> content) {
         heap.clear();
         heap.putAll(content);
     }
 
     @Override
-    public String toString() {
+    public synchronized String toString() {
         return heap.toString();
     }
 }

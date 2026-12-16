@@ -12,4 +12,6 @@ public interface IDictionary<K, V> {
     Map<K, V> toMap();
 
     Map<K, V> getContent();
+
+    IDictionary<K, V> copy();
 }

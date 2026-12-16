@@ -40,4 +40,17 @@ class MyDictionaryTest {
 
         assertThrows(ADTException.class, () -> dictionary.update("missing", 10));
     }
+
+    @Test
+    void copyHasIndependentEntries() throws ADTException {
+        MyDictionary<String, Integer> original = new MyDictionary<>();
+        original.put("x", 10);
+
+        IDictionary<String, Integer> copy = original.copy();
+        copy.update("x", 20);
+        copy.put("y", 30);
+
+        assertEquals(10, original.lookup("x"));
+        assertFalse(original.isDefined("y"));
+    }
 }

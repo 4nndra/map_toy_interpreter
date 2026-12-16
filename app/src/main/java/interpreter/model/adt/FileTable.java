@@ -13,55 +13,60 @@ public class FileTable implements IDictionary<StringValue, BufferedReader> {
     /** Checks whether a file name is already associated with an open reader. */
     @Override
     // Checks whether an entry exists under the given key.
-    public boolean isDefined(StringValue key) {
+    public synchronized boolean isDefined(StringValue key) {
         return entries.isDefined(key);
     }
 
     /** Returns the open reader for a file name. */
     @Override
     // Returns the value associated with the given key.
-    public BufferedReader lookup(StringValue key) throws ADTException {
+    public synchronized BufferedReader lookup(StringValue key) throws ADTException {
         return entries.lookup(key);
     }
 
     /** Registers an open file reader. */
     @Override
     // Adds or replaces an entry in the table.
-    public void put(StringValue key, BufferedReader value) {
+    public synchronized void put(StringValue key, BufferedReader value) {
         entries.put(key, value);
     }
 
     /** Updates the reader registered under a file name. */
     @Override
     // Updates the value of an existing entry.
-    public void update(StringValue key, BufferedReader value) throws ADTException {
+    public synchronized void update(StringValue key, BufferedReader value) throws ADTException {
         entries.update(key, value);
     }
 
     /** Removes a closed file from the table. */
     @Override
     // Removes an entry from the table.
-    public void remove(StringValue key) throws ADTException {
+    public synchronized void remove(StringValue key) throws ADTException {
         entries.remove(key);
     }
 
     /** Returns an immutable snapshot used for logging and inspection. */
     @Override
     // Returns an immutable snapshot of the table contents.
-    public Map<StringValue, BufferedReader> toMap() {
+    public synchronized Map<StringValue, BufferedReader> toMap() {
         return entries.toMap();
     }
 
     /** Returns the underlying mutable table. */
     @Override
     // Returns the underlying mutable map.
-    public Map<StringValue, BufferedReader> getContent() {
+    public synchronized Map<StringValue, BufferedReader> getContent() {
         return entries.getContent();
     }
 
     @Override
+    public synchronized IDictionary<StringValue, BufferedReader> copy() {
+        return entries.copy();
+    }
+
+    @Override
     // Returns a readable representation of this object.
-    public String toString() {
+    public synchronized String toString() {
         return entries.toString();
     }
 }
