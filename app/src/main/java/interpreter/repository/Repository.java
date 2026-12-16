@@ -21,33 +21,21 @@ public class Repository implements IRepository {
     }
 
     @Override
-    // Returns the currently executing program state.
-    public PrgState getCrtPrg() {
-        if (programs.isEmpty()) {
-            return null;
-        }
-        return programs.get(0);
-    }
-
-    @Override
-    // Returns all program states managed by the repository.
     public List<PrgState> getPrgList() {
-        return programs;
+        return new ArrayList<>(programs);
     }
 
     @Override
-    // Replaces the repository program-state list.
     public void setPrgList(List<PrgState> states) {
-        this.programs = states;
+        this.programs = new ArrayList<>(states);
     }
 
     @Override
-    // Writes the current program state to the repository log file.
-    public void logPrgStateExec() throws RepositoryException {
+    public void logPrgStateExec(PrgState state) throws RepositoryException {
         try (BufferedWriter writer =
                      new BufferedWriter(new FileWriter(logFilePath, true))) {
 
-            writer.write(getCrtPrg().toLogString());
+            writer.write(state.toLogString());
             writer.write("\n");
 
         } catch (IOException e) {

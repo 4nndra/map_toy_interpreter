@@ -24,13 +24,13 @@ public class Controller {
 
     // Logs the complete execution: the initial state and every state after one step.
     public void allStep() throws MyException {
-        PrgState state = repository.getCrtPrg();
-
-        if (state == null) {
+        var programs = repository.getPrgList();
+        if (programs.isEmpty()) {
             throw new StatementException("No program state available");
         }
+        PrgState state = programs.get(0);
 
-        repository.logPrgStateExec();
+        repository.logPrgStateExec(state);
 
         System.out.println("Initial state:");
         System.out.println(state);
@@ -40,7 +40,7 @@ public class Controller {
             oneStep(state);
 
             // Log the just-executed state before removing unreachable heap entries.
-            repository.logPrgStateExec();
+            repository.logPrgStateExec(state);
             state.getHeap().setContent(GarbageCollector.safeGarbageCollector(
                     GarbageCollector.getAddrFromSymTable(
                             state.getSymTable().toMap().values()
@@ -48,7 +48,7 @@ public class Controller {
                     state.getHeap().getContent()
             ));
             // Log again so the effects of garbage collection are visible.
-            repository.logPrgStateExec();
+            repository.logPrgStateExec(state);
 
             System.out.println("\nState after step:");
             System.out.println(state);
